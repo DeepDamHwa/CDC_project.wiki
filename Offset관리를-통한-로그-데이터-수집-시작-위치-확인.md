@@ -4,9 +4,7 @@ DDL 또는 DML 문장에 의해 데이터베이스에 저장된 값 또는 테�
 해당 영역에 저장되는 정보들은 커밋되는 순간 LGWR(Log Writer)에 의해 Redo 로그 파일(Redo Log file)로 저장된다. 
 다시 말해 메모리 영역에 저장된 데이터를 디스크에 쓴다고 보면 된다.
 
-이때 보통 3개의 Redo 로그 파일이 운용되는데, REDO01_LOG -> REDO02.LOG -> REDO03.LOG 로 존재하게 된다.  
-Redo 로그에 내용이 써지는 순서는 각 로그파일의 데이터량이 다 찰 경우, 01 -> 02 -> 03 -> 01 순서로 덮어쓰며 진행된다.
-
+OracleDB에서는 보통 3개의 Redo 로그 파일이 운용되는데, REDO01_LOG, REDO02.LOG, REDO03.LOG 로 존재하게 된다.  
 이때, 현재 가용되고 있는 Redo 파일 정보를 로그마이너 에게 알려주기 위해 다음과 같은 쿼리가 활용된다.  
   
 ![image](https://github.com/user-attachments/assets/ce95323e-50a6-482f-8df4-141615d233bd)

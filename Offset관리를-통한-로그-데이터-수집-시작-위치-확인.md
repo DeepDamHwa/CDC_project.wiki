@@ -39,7 +39,8 @@ OracleDB에서는 보통 3개의 Redo 로그 파일이 운용되는데, REDO01_L
 
 <br><br><br><br><br>
 + 현재 시현 DB 꺼져있어서, 테이블 정보랑 쿼리문도 같이 보여주면 좋을 듯?  
-+ 너무 코드를 보여주는 것 같아서, 어떻게 작성 할 수 있을 지 고민 중 ㅜ 말로 쓰자니 너무 어려움
++ 너무 코드를 보여주는 것 같아서, 어떻게 작성 할 수 있을 지 고민 중 ㅜ 말로 쓰자니 너무 어려움  
+
 [DB SAVE_WORK 테이블 캡쳐]
 
 ![image](https://github.com/user-attachments/assets/1a671fe8-480c-4e35-a51d-fb939c31e53b)

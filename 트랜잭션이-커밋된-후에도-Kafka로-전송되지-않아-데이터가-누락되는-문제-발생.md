@@ -67,3 +67,11 @@ UPDATE ACTIVE_TRANS SET STATUS = 'COMMIT' WHERE XID = ?;
 ![Image](https://github.com/user-attachments/assets/09f230e4-88c2-4111-b214-5bf1d2757414)
 - Kafka로 정상적으로 전송된 트랜잭션은 STATUS = 'COMMIT'으로 업데이트하여 중복 전송 방지
 - ROLLBACK된 트랜잭션은 STATUS = 'ROLLBACK'으로 설정하여 불필요한 전송 방지
+
+# [평가]
+- Active 상태의 트랜잭션의 정보를 지속적으로 추적할 수 있었다.
+- Commit이 완료된 트랜잭션의 데이터를 조회하고 Kafka에 전송하여 데이터 정합성을 유지할 수 있었다.
+
+
+
+<br><br><br><br><br>

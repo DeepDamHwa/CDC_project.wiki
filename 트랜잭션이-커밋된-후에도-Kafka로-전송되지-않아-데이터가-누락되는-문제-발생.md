@@ -11,10 +11,21 @@
 
 # [해결 방안] 
 <br> **1. ACTIVE_TRANS 테이블을 활용한 미처리 트랜잭션 저장**
+- Active 상태의 트랜잭션 조회
+```sql
+SELECT XID, RS_ID, OPERATION, SEG_OWNER, TABLE_NAME, SQL_REDO, XIDUSN, XIDSLT
+FROM V$LOGMNR_CONTENTS 
+WHERE TABLE_NAME IN ('USERS', 'COMMENTS', 'EMOJI', 'INTERACTION', 'POST', 'ROLE')
+AND XID IN (SELECT XID FROM V$TRANSACTION WHERE STATUS = 'ACTIVE');
+```
+![Image](https://github.com/user-attachments/assets/6ebdd237-6c15-4697-a990-d8eebab1d50a)
+<br>
+- Active 상태의 트랜잭션 정보 저장
 ```sql
 INSERT INTO ACTIVE_TRANS (IDX, XID, REDO_VER, STATUS)
 VALUES (NULL, ?, ?, NULL);
 ```
+![Image](https://github.com/user-attachments/assets/a91b0a5a-49eb-4b57-847a-e5af67d030e0)
 - 트랜잭션이 Active 상태이면 Kafka로 전송하지 않고, ACTIVE_TRANS 테이블에 저장하여 추적 가능하도록 개선
 - STATUS 값을 NULL로 설정하여 아직 처리되지 않은 트랜잭션을 표시
 
@@ -25,6 +36,7 @@ FROM ACTIVE_TRANS
 WHERE STATUS IS NULL
 ORDER BY IDX;
 ```
+![Image](https://github.com/user-attachments/assets/18d4a99a-cf7a-44b7-b712-4651d216c3c8)
 - 이전 배치에서 Active 상태였던 트랜잭션을 다시 조회하여 처리 여부를 확인하도록 로직 개선
 - STATUS가 NULL이면 아직 처리되지 않은 트랜잭션이므로 추가 확인
 
@@ -32,6 +44,7 @@ ORDER BY IDX;
 ```sql
 SELECT XID FROM V$TRANSACTION WHERE STATUS = 'ACTIVE';
 ```
+![Image](https://github.com/user-attachments/assets/42e954ca-4803-474a-8ac1-aa53defb36dc)
 - V$TRANSACTION에서 조회된 XID와 ACTIVE_TRANS 테이블의 데이터를 비교하여 여전히 Active 상태이면 다시 보류
 - Active 상태가 아니면 4, 5번 진행
 
@@ -43,6 +56,7 @@ WHERE XID = ?
 AND OPERATION IN ('ROLLBACK', 'COMMIT')
 ORDER BY RS_ID DESC;
 ```
+![Image](https://github.com/user-attachments/assets/d7b17872-f8d3-4c6a-95ea-ee6db836dbf4)
 - OPERATION 값이 COMMIT이면, Kafka로 전송하고 ACTIVE_TRANS 상태를 COMMIT으로 업데이트.
 - OPERATION 값이 ROLLBACK이면, Kafka로 전송하지 않고 ACTIVE_TRANS 상태를 ROLLBACK으로 업데이트.
 
@@ -50,5 +64,6 @@ ORDER BY RS_ID DESC;
 ```sql
 UPDATE ACTIVE_TRANS SET STATUS = 'COMMIT' WHERE XID = ?;
 ```
+![Image](https://github.com/user-attachments/assets/09f230e4-88c2-4111-b214-5bf1d2757414)
 - Kafka로 정상적으로 전송된 트랜잭션은 STATUS = 'COMMIT'으로 업데이트하여 중복 전송 방지
 - ROLLBACK된 트랜잭션은 STATUS = 'ROLLBACK'으로 설정하여 불필요한 전송 방지

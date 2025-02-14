@@ -6,7 +6,7 @@
 # [문제 분석] 
 ### 트랜잭션 상태 변경을 추적하지 못함
 - 배치 실행 시 Active 상태의 트랜잭션은 Kafka로 전송하지 않도록 설계됨.
-- 하지만 해당 트랜잭션이 이후 COMMIT 되었을 때, 다시 처리되지 않고 그대로 누락됨.
+- 하지만 해당 트랜잭션이 이후 COMMIT 되었을 때, 마지막 작업 기준으로 설정된 Offset으로 인해 데이터가 처리되지 않고 그대로 누락됨.
 <br>
 
 # [해결 방안] 
@@ -15,10 +15,10 @@
 INSERT INTO ACTIVE_TRANS (IDX, XID, REDO_VER, STATUS)
 VALUES (NULL, ?, ?, NULL);
 ```
-- 트랜잭션이 Active 상태이면 즉시 Kafka로 전송하지 않고, ACTIVE_TRANS 테이블에 저장하여 추적 가능하도록 개선
+- 트랜잭션이 Active 상태이면 Kafka로 전송하지 않고, ACTIVE_TRANS 테이블에 저장하여 추적 가능하도록 개선
 - STATUS 값을 NULL로 설정하여 아직 처리되지 않은 트랜잭션을 표시
 
-<br> **2. 배치 실행 시 ACTIVE_TRANS 테이블에서 미처리 트랜잭션 조회 및 재확인**
+<br> **2. 배치 실행 시 최우선으로 ACTIVE_TRANS 테이블에서 미처리 트랜잭션 조회 및 재확인**
 ```sql
 SELECT IDX, XID, STATUS, REDO_VER
 FROM ACTIVE_TRANS

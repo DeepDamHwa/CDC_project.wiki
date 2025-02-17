@@ -14,7 +14,7 @@
 <br>
 
 # [About System]
-[1. 왜 Kafka인가](https://github.com/DeepDamHwa/CDC_project/wiki/Kafka-%ED%86%A0%ED%94%BD-%EB%B6%84%EB%A6%AC%EB%A1%9C-%EC%9D%B8%ED%95%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%A0%95%ED%95%A9%EC%84%B1-%EB%AC%B8%EC%A0%9C-%EB%B0%9C%EC%83%9D)
+[1. 왜 Kafka인가](https://github.com/DeepDamHwa/CDC_project/wiki/%EC%99%9C-Kafka%EC%9D%B8%EA%B0%80%3F)
 
 [2. 왜 Spring Batch인가](https://github.com/DeepDamHwa/CDC_project/wiki/%EC%99%9C-Spring-Batch-%EC%9D%B8%EA%B0%80%3F)
 

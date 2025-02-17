@@ -1,4 +1,4 @@
-# [CDC 작동 영상](https://github.com/DeepDamHwa/CDC_project/wiki/CDC-%EC%9E%91%EB%8F%99-%EC%98%81%EC%83%81)
+### [CDC 작동 영상](https://github.com/DeepDamHwa/CDC_project/wiki/CDC-%EC%9E%91%EB%8F%99-%EC%98%81%EC%83%81)
 
 # [문제 해결 사례]
 
